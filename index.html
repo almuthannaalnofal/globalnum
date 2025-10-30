@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-lang="app-title">لعبة الأرقام النادرة العالمية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body dir="rtl">
+    <div id="language-select" class="screen">
+        <h2 data-lang="select-language">اختر لغة التصفح</h2>
+        <div class="lang-options">
+            <button onclick="setLanguage('ar')">العربية</button>
+            <button onclick="setLanguage('en')">English</button>
+        </div>
+    </div>
+
+    <div id="setup-screen" class="screen" style="display: none;">
+        <h2 data-lang="setup-title">إعداد حسابك</h2>
+        <input type="text" id="username-input" placeholder="اسم المستخدم (مرة واحدة)" data-lang="username-placeholder">
+        
+        <h3 data-lang="select-country-title">اختر دولتك:</h3>
+        <input type="text" id="country-search" placeholder="ابحث عن دولتك" data-lang="search-country-placeholder" onkeyup="filterCountries()">
+        
+        <div id="country-list" class="country-list">
+            </div>
+        
+        <button id="start-game-btn" onclick="startGame()" disabled data-lang="start-button">ابدأ اللعبة</button>
+    </div>
+
+    <div id="main-game-screen" class="screen" style="display: none;">
+        
+        <div class="header-bar">
+            <div id="user-avatar" class="user-avatar" onclick="toggleUserInfo()">
+                <span id="user-initial">?</span>
+                <div id="user-info-dropdown" class="user-info-dropdown">
+                    <p data-lang="username-label">الاسم: <span id="info-username"></span></p>
+                    <p data-lang="country-label">الدولة: <span id="info-country"></span></p>
+                    <p data-lang="high-score-label">أعلى سكور: <span id="info-high-score">0</span></p>
+                    <p data-lang="join-date-label">تاريخ الانضمام: <span id="info-join-date"></span></p>
+                    <p data-lang="time-spent-label">الوقت المستغرق: <span id="info-time-spent"></span></p>
+                </div>
+            </div>
+            
+            <button id="lang-toggle-btn" class="lang-toggle-btn" onclick="toggleLanguage()">EN</button>
+        </div>
+        
+        <div class="score-boxes">
+            <div class="score-box high-score-box">
+                <p data-lang="high-score-box-title">أعلى سكور:</p>
+                <h3 id="highest-score-display">0</h3>
+            </div>
+            <div class="score-box current-score-box">
+                <p data-lang="current-score-box-title">السكور الحالي:</p>
+                <h3 id="current-score-display">0</h3>
+            </div>
+        </div>
+
+        <div class="roll-area">
+            <div id="random-number-display" class="random-number-display" data-lang="initial-roll-text">اضغط على الزر</div>
+            <button id="roll-button" onclick="rollNumber()" data-lang="roll-button-text">احصل على رقم نادر</button>
+            <p id="cooldown-timer" class="cooldown-timer">جاهز الآن!</p>
+
+            <div id="special-action-area" class="special-action-area" style="display: none;">
+                <h4 data-lang="special-action-title">رقم نادر جداً!</h4>
+                <p data-lang="special-action-question">هل تريد إضافة <span id="special-number-value"></span> إلى رصيدك أم خصمه من متصدر؟</p>
+                <button onclick="addSpecialScore()" data-lang="add-score-button">إضافة لرصيدي</button>
+                <select id="deduct-target-select" data-lang="deduct-target-placeholder">
+                    <option value="" disabled selected>اختر المتصدر للخصم منه</option>
+                </select>
+                <button onclick="deductSpecialScore()" data-lang="deduct-score-button">الخصم من المتصدر</button>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="leaderboards-and-share">
+            <div class="leaderboard-container">
+                <h3 data-lang="leaderboard-title">🏆 المتصدرون (الأفراد)</h3>
+                <ul id="users-leaderboard" class="leaderboard-list">
+                    </ul>
+            </div>
+            
+            <div class="leaderboard-container">
+                <h3 data-lang="countries-leaderboard-title">🌐 المتصدرون (الدول)</h3>
+                <ul id="countries-leaderboard" class="leaderboard-list">
+                    </ul>
+            </div>
+        </div>
+        
+        <button class="share-button" onclick="shareLink()" data-lang="share-button-text">شارك لأصحابك (Share this for your friends)</button>
+        <p id="share-link-status" class="share-link-status"></p>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
